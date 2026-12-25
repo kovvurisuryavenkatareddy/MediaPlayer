@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:">
+<title>Media Player</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<main id="stage">
+  <section id="welcome">
+    <h1 data-t="welcome"></h1>
+    <div class="row">
+      <button class="primary" data-cmd="openFiles" data-t="openFile"></button>
+      <button data-cmd="openFolder" data-t="openFolder"></button>
+      <button id="urlOpen" data-t="openUrl"></button>
+    </div>
+    <div id="recent"></div>
+  </section>
+  <section id="music" hidden>
+    <img id="art" alt="" hidden>
+    <div id="disc"></div>
+    <h2 id="musicTitle" dir="auto"></h2>
+    <p id="musicArtist" dir="auto"></p>
+  </section>
+</main>
+
+<div id="toast" role="status"></div>
+
+<aside id="playlist" class="sheet" hidden>
+  <header><h2 data-t="playlist"></h2><button class="icon" data-close="playlist" data-tip="close" data-icon="x"></button></header>
+  <ol id="items"></ol>
+  <footer>
+    <button data-cmd="openFiles" data-t="openFile"></button>
+    <button data-cmd="savePlaylist" data-t="savePlaylist"></button>
+    <button data-cmd="clear" data-t="clear"></button>
+  </footer>
+</aside>
+
+<aside id="settings" class="sheet" hidden>
+  <header><h2 data-t="settings"></h2><button class="icon" data-close="settings" data-tip="close" data-icon="x"></button></header>
+  <nav id="tabs" role="tablist"></nav>
+  <div id="pane"></div>
+</aside>
+
+<div id="popup" hidden></div>
+
+<form id="urlForm" hidden>
+  <label for="urlInput" data-t="openUrl"></label>
+  <input id="urlInput" type="text" dir="ltr" placeholder="https://" autocomplete="off" spellcheck="false">
+  <p id="urlError" role="alert"></p>
+  <div class="row"><button class="primary" type="submit" data-t="open"></button><button type="button" id="urlCancel" data-t="close"></button></div>
+</form>
+
+<div id="bar" dir="ltr">
+  <div id="seekRow">
+    <span id="now">0:00</span>
+    <div id="seekWrap"><input id="seek" type="range" min="0" max="1000" value="0" data-tip="position"><i id="loopMark"></i><output id="hoverTime" hidden></output></div>
+    <span id="total">0:00</span>
+  </div>
+  <div id="controls">
+    <div class="group">
+      <button class="icon big" id="play" data-cmd="toggle"></button>
+      <button class="icon" data-cmd="prev" data-tip="previous" data-icon="prev"></button>
+      <button class="icon wide" data-cmd="skip" data-arg="-10000" data-tip="back10" data-icon="back"></button>
+      <button class="icon wide" data-cmd="skip" data-arg="10000" data-tip="fwd10" data-icon="fwd"></button>
+      <button class="icon" data-cmd="next" data-tip="next" data-icon="next"></button>
+      <button class="icon wide" data-cmd="stop" data-tip="stop" data-icon="stop"></button>
+      <button class="icon" id="mute" data-cmd="mute" data-tip="mute"></button>
+      <input id="volume" type="range" min="0" max="150" data-tip="volume">
+      <span id="volumeText" class="wide"></span>
+    </div>
+    <div class="group">
+      <button class="icon wide" id="shuffle" data-tip="shuffle" data-icon="shuffle"></button>
+      <button class="icon wide" id="repeat" data-tip="repeat" data-icon="repeat"></button>
+      <button class="icon text wide" id="ab" data-cmd="ab" data-tip="abLoop">A-B</button>
+      <button class="icon text wide" id="speed" data-pop="speed" data-tip="speed">1x</button>
+      <button class="icon" data-pop="audio" data-tip="audioLanguage" data-icon="audio"></button>
+      <button class="icon" data-pop="subs" data-tip="subtitles" data-icon="subs"></button>
+      <button class="icon wide" data-cmd="snapshot" data-tip="snapshot" data-icon="camera"></button>
+      <button class="icon" id="mini" data-cmd="mini" data-tip="miniPlayer" data-icon="mini"></button>
+      <button class="icon wide" data-sheet="playlist" data-tip="playlist" data-icon="list"></button>
+      <button class="icon" data-sheet="settings" data-tip="settings" data-icon="gear"></button>
+      <button class="icon" id="full" data-cmd="fullscreen" data-tip="fullscreen" data-icon="full"></button>
+    </div>
+  </div>
+</div>
+<script src="../i18n.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
